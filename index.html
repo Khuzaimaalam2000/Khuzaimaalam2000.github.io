@@ -132,17 +132,18 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
         <ul>
           <li><b>510 trials</b> (235 benign, 275 attacks across 13 categories) with an end-to-end pipeline: task generation, trial execution, labeling, feature extraction, training and evaluation</li>
           <li><b>Rigorous design:</b> each attack is labeled at the step where it was <i>issued</i>, not where it succeeded. Features use only information available at that step, and cross-validation is grouped by trial, so a trial's steps never land in both training and test data.</li>
-          <li><b>Fusion helps:</b> combining both streams gave the best F1 (0.880). System telemetry on its own reached 0.645.</li>
-          <li><b>Lead time:</b> both models catch 98–99% of attacks, with a median detection delay of 0 steps</li>
-          <li><b>Open problem:</b> on attack categories held out of training, recall drops to 21–29%. Access-control attacks such as IDOR, which need context about who owns a resource, defeat every method tested. That points straight at where defenses need work next.</li>
+          <li><b>Fusion gives the best F1:</b> combining both streams reached 0.870 (95% CI 0.841–0.896). System telemetry on its own reached 0.668. The agent&#39;s own trace carries most of the signal: a trial-grouped bootstrap can&#39;t yet separate fused from agent-only at this sample size.</li>
+          <li><b>Lead time:</b> XGBoost flags 97.0% of attacks at or before the step they are issued, Random Forest 93.0%, both with a median delay of 0 steps. XGBoost&#39;s edge holds up (bootstrap 95% CI +1.1 to +7.4 points).</li>
+          <li><b>Rule baseline:</b> 10 rules I wrote in Project Quarry reach a trial-level F1 of 0.830 (precision 0.927, recall 0.752), an optimistic in-sample figure since the rules were written with the data in view.</li>
+          <li><b>Open problem:</b> on attack categories held out of training, mean recall drops to 23.6% (Random Forest) and 30.1% (XGBoost). Ownership attacks (basket and order IDOR), which need context about who owns a resource, defeat both classifiers. That points straight at where defenses need work next.</li>
         </ul>
         <div class="stack-s">Python · LangGraph · Claude API · scikit-learn · XGBoost · Docker · auditd · tcpdump · Project Quarry</div>
         <div class="links"><a href="https://github.com/Khuzaimaalam2000/ai-agent-attack-detection">Code on GitHub →</a></div>
       </div>
       <div>
         <div class="kpis">
-          <div class="kpi"><b>0.880</b><span>F1, fused streams (RF)</span></div>
-          <div class="kpi"><b>0.935</b><span>precision, fused (RF)</span></div>
+          <div class="kpi"><b>0.870</b><span>F1, fused streams (RF)</span></div>
+          <div class="kpi"><b>0.901</b><span>precision, fused (RF)</span></div>
           <div class="kpi"><b>510</b><span>trials, 13 attack categories</span></div>
           <div class="kpi"><b>0 steps</b><span>median detection delay</span></div>
         </div>
@@ -189,14 +190,14 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 <script>{
 const GH='https://github.com/Khuzaimaalam2000/';
 const projects=[
- {feat:1,t:'Governed LLM operations: monitoring, A/B testing, drift and risk',repo:'ids568-final-project-kalam5',
+ {feat:1,t:'Governed LLM operations: monitoring, A/B testing, drift and risk',repo:'llm-monitoring-governance-mlops',
   tags:['Risk, Regulation & Responsible AI','AI & ML in Financial Services'],
   d:'I built a FastAPI LLM server with dynamic batching and caching, then the controls a regulated firm would require before letting it near customers.',
   pts:['Prometheus metrics and a Grafana dashboard covering latency, throughput, errors and cache rate','A/B experiment (EXP-001, simulated traffic, 500 requests per variant) with a power analysis, t-tests, a chi-square test and 95% confidence intervals','Drift detection with PSI across 8 production windows, which flagged prompt length as the leading indicator of degradation','Governance packet: model card, lineage diagram, a 20-item risk register, a JSON audit trail, a risk matrix and a CTO memo that flags 5 security gaps (auth, rate limiting, moderation, GDPR erasure, hallucination detection)'],
   k:[['−67%','mean latency, A/B, p &lt; 0.001'],['+366%','throughput, optimized variant'],['2.4% → 0.2%','error rate'],['20','risks logged with mitigations']],
   s:'Python · FastAPI · Prometheus · Grafana · SciPy · DistilGPT-2'},
 ];
-const f1=[['Fused · Random Forest',0.880],['Agent-only · Random Forest',0.863],['Fused · XGBoost',0.858],['Agent-only · XGBoost',0.852],['Agent-only · Quarry rules',0.712],['System-only · Random Forest',0.645]];
+const f1=[['Fused · Random Forest',0.870],['Agent-only · Random Forest',0.859],['Fused · XGBoost',0.857],['Agent-only · XGBoost',0.852],['Quarry rules · trial-level, in-sample',0.830],['System-only · Random Forest',0.668]];
 document.getElementById('f1').innerHTML=f1.map(([l,v],i)=>`<tr><td style="width:auto;font-weight:${i?400:600};padding:8px 12px 4px 0">${l}<div style="height:6px;background:var(--line);margin-top:6px"><div style="height:6px;width:${v*100}%;background:${i?'var(--ink)':'#2bbf74'}"></div></div></td><td class="n" style="font-size:16px;padding:8px 0 4px">${v.toFixed(3)}</td></tr>`).join('');
 const tag=t=>`<span class="tag jpm">${t}</span>`;
 document.getElementById('cards').innerHTML=projects.map(p=>{
@@ -250,7 +251,7 @@ const stages=[
  ['Cloud banking','Banque Misr UAE','1st T24 on AWS, ME'],
  ['Delivery','Governance','45% margin'],
  ['AI governance','LLM ops capstone','−67% latency'],
- ['AI security','Research','F1 0.880']
+ ['AI security','Research','F1 0.870']
 ];
 const s=document.querySelector('#pipe svg');
 const draw=()=>{

@@ -136,6 +136,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
           <li><b>Lead time:</b> XGBoost flags 97.0% of attacks at or before the step they are issued, Random Forest 93.0%, both with a median delay of 0 steps. XGBoost&#39;s edge holds up (bootstrap 95% CI +1.1 to +7.4 points).</li>
           <li><b>Rule baseline:</b> 10 rules I wrote in Project Quarry reach a trial-level F1 of 0.830 (precision 0.927, recall 0.752), an optimistic in-sample figure since the rules were written with the data in view.</li>
           <li><b>Open problem:</b> on attack categories held out of training, mean recall drops to 23.6% (Random Forest) and 30.1% (XGBoost). Ownership attacks (basket and order IDOR), which need context about who owns a resource, defeat both classifiers. That points straight at where defenses need work next.</li>
+          <li><b>Rules and models are complementary:</b> on two attack categories the classifiers miss, my Quarry rules reach full recall, so the two approaches catch different attacks. I&#39;m preparing this work for journal submission.</li>
         </ul>
         <div class="stack-s">Python · LangGraph · Claude API · scikit-learn · XGBoost · Docker · auditd · tcpdump · Project Quarry</div>
         <div class="links"><a href="https://github.com/Khuzaimaalam2000/ai-agent-attack-detection">Code on GitHub →</a></div>
@@ -193,8 +194,8 @@ const projects=[
  {feat:1,t:'Governed LLM operations: monitoring, A/B testing, drift and risk',repo:'llm-monitoring-governance-mlops',
   tags:['Risk, Regulation & Responsible AI','AI & ML in Financial Services'],
   d:'I built a FastAPI LLM server with dynamic batching and caching, then the controls a regulated firm would require before letting it near customers.',
-  pts:['Prometheus metrics and a Grafana dashboard covering latency, throughput, errors and cache rate','A/B experiment (EXP-001, simulated traffic, 500 requests per variant) with a power analysis, t-tests, a chi-square test and 95% confidence intervals','Drift detection with PSI across 8 production windows, which flagged prompt length as the leading indicator of degradation','Governance packet: model card, lineage diagram, a 20-item risk register, a JSON audit trail, a risk matrix and a CTO memo that flags 5 security gaps (auth, rate limiting, moderation, GDPR erasure, hallucination detection)'],
-  k:[['−67%','mean latency, A/B, p &lt; 0.001'],['+366%','throughput, optimized variant'],['2.4% → 0.2%','error rate'],['20','risks logged with mitigations']],
+  pts:['Prometheus metrics and a Grafana dashboard covering latency, throughput, errors and cache rate','A/B experiment (EXP-001, simulated traffic, 500 requests per variant) with a power analysis, t-tests, a chi-square test and 95% confidence intervals','Drift detection with PSI and KS tests across 8 production windows. By window 7, prompt length had drifted 144%, errors rose from 2% to 14% and cache hits fell from 65% to 20%, while the server still looked healthy. Retraining was triggered from window 5','Governance packet: model card, lineage diagram, a 20-item risk register, a JSON audit trail, a risk matrix and a CTO memo','Recommendation: ship the optimized server, but only after closing five gaps: authentication, rate limiting, content moderation, GDPR erasure and hallucination detection'],
+  k:[['−67%','mean latency, 420 → 137 ms, p &lt; 0.001'],['+366%','throughput, 2.1 → 9.8 requests/s'],['2.4% → 0.2%','error rate'],['20','risks logged with mitigations']],
   s:'Python · FastAPI · Prometheus · Grafana · SciPy · DistilGPT-2'},
 ];
 const f1=[['Fused · Random Forest',0.870],['Agent-only · Random Forest',0.859],['Fused · XGBoost',0.857],['Agent-only · XGBoost',0.852],['Quarry rules · trial-level, in-sample',0.830],['System-only · Random Forest',0.668]];
@@ -241,9 +242,11 @@ document.getElementById('fintech').innerHTML=fintech.map(r=>`<div class="role"><
 
 const roles=[
  ['Client Solutions Specialist','UIC Learning Technology Solutions · Jan 2026–present','I work with more than 200 faculty to set up Canvas and Blackboard for 500+ courses, run training for 100+ instructors, and support exam technology used by 15,000+ students.'],
- ['President, INFORMS UIC Chapter','May 2026–present','I lead a 100+ member analytics chapter, run competitions, speaker series and industry partnerships, and grew active membership by 30% in my first semester.']
+ ['President, INFORMS UIC Chapter','May 2026–present','I lead a 100+ member analytics chapter, run competitions, speaker series and industry partnerships, and grew active membership by 30% in my first semester. In Nov 2026 we co-ran a blind case study with IIBA Chicago, BAO and OMG.']
 ];
 document.getElementById('roles').innerHTML=roles.map(r=>`<div class="role"><h3>${r[0]}</h3><small>${r[1]}</small><p>${r[2]}</p></div>`).join('');
+const reviewed=["Robust Credit Card Fraud Detection Using Task-Aligned Focal Loss based Tabular Network", "A Hybrid Swarm-Intelligence Feature Selection Framework for Reliable Phishing Detection", "AI-Driven Zero-Trust Threat Detection Using Federated Learning for Cyber-Physical System Security in Smart Environments", "RAHDL-CPS: Reliable and Adaptive Hybrid Deep Learning Framework for Cyber-Attack Detection in Cyber-Physical Systems"];
+document.getElementById('roles').insertAdjacentHTML('beforeend',`<div class="role" style="grid-column:1/-1"><h3>Peer reviewer, JAIT</h3><small>AI security and fraud detection papers I&#39;ve reviewed</small><ul>${reviewed.map(t=>`<li>${t}</li>`).join('')}</ul></div>`);
 
 const stages=[
  ['Fintech','Paymo · product','+24% Q1 revenue'],

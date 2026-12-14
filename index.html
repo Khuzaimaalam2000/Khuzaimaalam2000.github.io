@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khuzaima Alam · Portfolio</title>
-<meta name="description" content="Khuzaima Alam: MS MIS at UIC. Core banking systems experience, AI security research and governed LLM operations.">
+<meta name="description" content="Khuzaima Alam: MS MIS at UIC. Core banking systems experience, an AI agent for core banking migration, AI security research and governed LLM operations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +71,7 @@ section.alt{background:#F1F3EF}
 .bar b{font-family:"Space Grotesk",sans-serif;text-align:right}
 .pill{display:inline-block;align-self:flex-start;background:var(--mint);color:var(--ink);font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px}
 .two{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:rgba(17,19,18,.06);padding:1px 5px}
 ul.papers{margin:6px 0 0;padding-left:20px;font-size:15px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{border:1.5px solid var(--ink);padding:12px 20px;text-decoration:none;font-weight:600}
@@ -82,14 +83,14 @@ ul.papers{margin:6px 0 0;padding-left:20px;font-size:15px}
 </style>
 </head>
 <body>
-<nav><b>Khuzaima Alam</b><div><a href="#banking">Banking</a><a href="#research">Research</a><a href="#project">Project</a><a href="#now">Now</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav><b>Khuzaima Alam</b><div><a href="#banking">Banking</a><a href="#migration">Migration</a><a href="#research">Research</a><a href="#project">Project</a><a href="#now">Now</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
 
 <section class="mint" id="top">
  <p class="eyebrow">Portfolio</p>
  <h1 class="reveal">I’ve shipped core banking systems. Now I build AI that banks can trust.</h1>
  <p class="lead reveal" style="color:var(--ink)">Syed Muhammad Khuzaima Alam · MS Management Information Systems, University of Illinois Chicago (3.86 GPA, 2027)</p>
  <div class="row reveal" style="--min:200px;max-width:900px">
-  <p><b>9 banks</b> · core banking</p><p><b>510 trials</b> · AI-agent attack research</p><p><b>−67% latency</b> · governed LLM ops</p>
+  <p><b>9 banks</b> · core banking</p><p><b>228K values</b> · AI-migrated, 100% correct</p><p><b>510 trials</b> · AI-agent attack research</p><p><b>−67% latency</b> · governed LLM ops</p>
  </div>
  <h3 class="sub" style="border-color:rgba(17,19,18,.15)">My path: from banking systems to trustworthy AI</h3>
  <div class="row reveal" style="--min:150px">
@@ -127,6 +128,45 @@ ul.papers{margin:6px 0 0;padding-left:20px;font-size:15px}
   <div class="card"><small>Paymo, fintech payments app · Sep 2022–Jul 2023</small><h3>Product Manager</h3><p>Launched in-app event ticket payments. My go-to-market plan reached 70% user adoption in the first month, and roadmap prioritization lifted retention 25%.</p><span class="out">+38% adoption · +24% Q1 revenue</span></div>
   <div class="card"><small>Systems Limited · Jul–Sep 2022</small><h3>Project Trainee, Tech Sales</h3><p>Helped close a statement of work with Bank of Punjab, negotiated vendor contract revisions, and supported planning for a $1.2M Temenos data lake in MENA.</p><span class="out">$40K SOW · $200K/yr savings</span></div>
  </div>
+</section>
+
+<section class="alt" id="migration">
+ <p class="eyebrow">Project · AI for core banking</p>
+ <h2>An AI agent that migrates core banking data, and knows when to ask a human</h2>
+ <p class="lead">Migrating a bank’s customers, accounts, loans and transactions to a new core is where my consulting years were hardest. I built the copilot I wanted then: Claude maps the legacy data, checks its own assumptions with sandboxed SQL, and sends anything uncertain to a reviewer before a line of migration SQL is written.</p>
+ <div class="btns"><a class="btn fill" href="https://core-banking-migration-ai-2e96pwbeocxd2udzfvzpxg.streamlit.app/">Live demo →</a><a class="btn" href="https://github.com/Khuzaimaalam2000/core-banking-migration-ai">Code on GitHub</a></div>
+ <h3 class="sub">Architecture</h3>
+ <div class="flow reveal">
+  <div class="node"><small>Legacy bank</small><b>Profile</b><span>28K synthetic records with real migration problems: mixed date formats, cents vs dollars, undocumented codes, duplicates, orphans</span></div>
+  <div class="arr">→</div>
+  <div class="node hi"><small>Claude agent</small><b>Map + verify</b><ul><li>maps parent tables first so keys line up</li><li>runs read-only SQL to test guesses</li><li>scores its own confidence</li></ul></div>
+  <div class="arr">→</div>
+  <div class="node hi"><small>Human in the loop</small><b>Review gate</b><span>below 0.8 confidence waits for approve, edit or reject; every decision goes to an audit log</span></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Claude</small><b>SQL writer</b><span>runs its own SQL and fixes errors and constraint failures</span></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Sign-off</small><b>Reconcile</b><span>row counts, control totals, referential integrity</span></div>
+ </div>
+ <div class="row reveal" style="--min:180px">
+  <div class="big"><b>100%</b><span>of 228,310 migrated values correct</span></div>
+  <div class="big"><b>48.7%</b><span>fuzzy-matching baseline, same 39 fields</span></div>
+  <div class="big"><b>$0.00</b><span>difference in balances, loan and transaction totals</span></div>
+  <div class="big"><b>2 of 39</b><span>fields sent to review; 0 silent errors</span></div>
+ </div>
+ <h3 class="sub">How it got to 100%, one failure at a time</h3>
+ <div class="row reveal" style="--min:220px">
+  <div class="card"><small>Baseline</small><h3>Fuzzy column-name matching</h3><p>Can’t connect <code>date_of_birth</code> to <code>DOB</code>, or tell cents from dollars.</p><span class="out">48.7%</span><small>fields mapped correctly</small></div>
+  <div class="card"><small>Claude, tables mapped one by one</small><h3>Right columns, broken keys</h3><p>Accounts got <code>100001</code> while customers got <code>CU100001</code>, so no account linked to its customer.</p><span class="out">3,099</span><small>accounts orphaned</small></div>
+  <div class="card"><small>+ parent key formats passed down</small><h3>A flagged guess slips through</h3><p>Undocumented transaction codes were guessed, flagged at 0.60 confidence, and wrong. Reconciliation still passed.</p><span class="out">91.2%</span><small>values correct · 20,147 mislabeled</small></div>
+  <div class="card"><small>+ evidence queries</small><h3>The agent checks its own work</h3><p>Claude cross-tabulated the codes against transaction narratives and confirmed all five meanings itself.</p><span class="out">100%</span><small>values correct · confidence 0.60 → 0.92</small></div>
+ </div>
+ <h3 class="sub">Findings</h3>
+ <div class="row reveal" style="--min:260px">
+  <div class="card"><span class="pill">Governance</span><h3>Reconciliation can pass while the data is wrong</h3><p>A wrong label doesn’t change a total. The model flagged its guess; what was missing was a process that forces flags to reach a person. So SQL generation is gated on review.</p></div>
+  <div class="card"><span class="pill">Agents</span><h3>Checking beats being careful</h3><p>A budget of read-only queries cut fields needing review from 5 to 2, for about 3× the tokens. A good trade for a one-time migration.</p></div>
+  <div class="card"><span class="pill">Security</span><h3>Model-written SQL runs in a sandbox</h3><p>Read-only, one statement per call, file and network access disabled and locked. Attempts to read local files, delete rows or chain statements are blocked.</p></div>
+ </div>
+ <p class="mute" style="font-size:15px">Python, Claude API, DuckDB, Pydantic, Streamlit · All data is synthetic, generated with a known correct answer so every result can be scored.</p>
 </section>
 
 <section id="research">

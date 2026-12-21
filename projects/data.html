@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data projects · Khuzaima Alam</title>
+<meta name="description" content="Data projects by Khuzaima Alam: ML evaluation on 2.56M flows, a threat-data pipeline, experiments and drift, and migration reconciliation.">
+<meta name="theme-color" content="#02050B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2302050B'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='%235CC8F5'%3EKA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav>
+ <a class="brand" href="../index.html"><i></i>Khuzaima Alam</a>
+ <button class="menu" aria-expanded="false" aria-label="Menu">Menu</button>
+ <div class="links">
+  <a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a>
+  <span class="sep"></span>
+  <a href="ai.html">AI</a><a href="cybersecurity.html">Cybersecurity</a><a href="data.html" class="on" aria-current="page">Data</a><a href="cloud.html">Cloud</a>
+  <span class="sep"></span>
+  <a href="../index.html#contact">Contact</a>
+ </div>
+</nav>
+
+<section class="hero page">
+ <p class="eyebrow">Projects · Data</p>
+ <h1 class="reveal" style="max-width:22ch">Data work where the method matters as much as the number</h1>
+ <p class="lead reveal">Cleaning messy real-world data, choosing an evaluation that can’t flatter the model, testing whether a difference is real, and keeping a pipeline running on its own. Each project below has a full write-up on its main page.</p>
+ <div class="toc"><a href="#ml-evaluation">ML evaluation at scale</a><a href="#pipeline">Scheduled threat-data pipeline</a><a href="#statistics">Experiments and drift</a><a href="#migration-data">Data migration and reconciliation</a></div>
+</section>
+
+<section class="deep project" id="ml-evaluation">
+ <div class="meta"><span class="pill live">Live dashboard</span><span class="pill">2.56M rows · pandas · scikit-learn</span></div>
+ <h2>Evaluating an intrusion detector on 2.56 million network flows</h2>
+ <p class="lead">The raw CICIDS2017 files have spaces in column names, a duplicated column, infinite values, a broken character in the labels and 264,974 exact duplicate rows. After cleaning, the question was how to test honestly.</p>
+ <div class="row reveal" style="--min:230px">
+  <div class="card"><small>Cleaning</small><h3>2.83M → 2.56M flows</h3><p>Read as float32 one file at a time to fit in memory, dropped 2,867 rows with infinite values and the duplicates, and removed 8 columns that are zero everywhere.</p></div>
+  <div class="card"><small>Evaluation design</small><h3>Split by day, not at random</h3><p>Training on Monday–Wednesday and testing on Thursday–Friday shows how the model does on attack types it has never seen: 40.7%, not 99.9%.</p></div>
+  <div class="card"><small>Thresholds</small><h3>Set by an alert budget</h3><p>Each model alerts on the top 0.117% of held-out normal flows: 500 false alarms on an average day of about 427,000 normal flows.</p></div>
+  <div class="card"><small>Explainability</small><h3>Permutation importance</h3><p>The destination port carries most of the signal, a warning that the model could be evaded by moving an attack to a common port.</p></div>
+ </div>
+ <div class="btns"><a class="btn" href="cybersecurity.html#intrusion">Full write-up</a><a class="btn" href="https://khuzaimaalam2000.github.io/network-intrusion-detector/">Dashboard</a><a class="btn" href="https://github.com/Khuzaimaalam2000/network-intrusion-detector">Code</a></div>
+</section>
+
+<section class="abyss project" id="pipeline">
+ <div class="meta"><span class="pill live">Runs every 6 hours</span><span class="pill">API · SQLite · D3.js</span></div>
+ <h2>A threat-data pipeline that keeps itself up to date</h2>
+ <p class="lead">Every six hours, GitHub Actions pulls 12 Cloudflare Radar endpoints, stores snapshots and daily history in SQLite, recomputes ranks, movers and spikes, and republishes the dashboard.</p>
+ <div class="row reveal" style="--min:230px">
+  <div class="card"><small>Resilience</small><h3>One failed endpoint isn’t a failed run</h3><p>Each endpoint is fetched separately; the snapshot is saved and the dashboard shows a warning.</p></div>
+  <div class="card"><small>Data quality</small><h3>Incomplete periods excluded</h3><p>The newest hour and the current day are still filling up, so they are dropped instead of showing false declines.</p></div>
+  <div class="card"><small>Statistics</small><h3>Spikes by median and MAD</h3><p>Robust to the outliers themselves: at least 2× the median and 6 median absolute deviations above it.</p></div>
+ </div>
+ <div class="btns"><a class="btn" href="cybersecurity.html#radar">Full write-up</a><a class="btn" href="https://khuzaimaalam2000.github.io/finance-attack-radar/">Dashboard</a><a class="btn" href="https://github.com/Khuzaimaalam2000/finance-attack-radar">Code</a></div>
+</section>
+
+<section class="deep project" id="statistics">
+ <div class="meta"><span class="pill live">Live dashboard</span><span class="pill">Experiment design · statistics</span></div>
+ <h2>An A/B test and drift detection a model-risk team would accept</h2>
+ <p class="lead">For my MLOps capstone, the optimized LLM server had to prove it was better, not just look faster on a chart.</p>
+ <div class="row reveal" style="--min:180px">
+  <div class="big"><b>500</b><span>requests per variant, sized by a power analysis</span></div>
+  <div class="big"><b>p &lt; 0.001</b><span>Welch’s t-test on latency, with 95% and bootstrap intervals</span></div>
+  <div class="big"><b>χ² p = 0.005</b><span>error rate, 2.4% → 0.2%</span></div>
+  <div class="big"><b>PSI + KS</b><span>drift across 8 windows; prompt length led degradation</span></div>
+ </div>
+ <p class="mute small">Results are re-run from seeded code on every push and compared with the committed numbers.</p>
+ <div class="btns"><a class="btn" href="ai.html#governance">Full write-up</a><a class="btn" href="https://khuzaimaalam2000.github.io/llm-monitoring-governance-mlops/">Dashboard</a><a class="btn" href="https://github.com/Khuzaimaalam2000/llm-monitoring-governance-mlops">Code</a></div>
+</section>
+
+<section class="abyss project" id="migration-data">
+ <div class="meta"><span class="pill live">Live demo</span><span class="pill">DuckDB · SQL · reconciliation</span></div>
+ <h2>Moving 28,000 bank records between data models, with proof nothing was lost</h2>
+ <p class="lead">The data side of my core banking migration agent: profiling a messy legacy system, mapping it to a target model, and reconciling the result the way a bank signs off a migration.</p>
+ <div class="row reveal" style="--min:230px">
+  <div class="card"><small>Profiling</small><h3>Patterns, not just types</h3><p>Value patterns, top values and code distributions reveal mixed date formats, cents versus dollars and undocumented codes.</p></div>
+  <div class="card"><small>Reconciliation</small><h3>Exact, per row and per currency</h3><p>Row counts with every exclusion explained, control totals as exact decimals, every amount and currency checked row by row, and referential integrity.</p></div>
+  <div class="card"><small>Accuracy</small><h3>228,310 values checked</h3><p>Because the legacy bank is generated with a known answer, every migrated value is compared with it: 100% correct.</p></div>
+ </div>
+ <div class="btns"><a class="btn" href="ai.html#migration">Full write-up</a><a class="btn" href="https://core-banking-migration-ai-2e96pwbeocxd2udzfvzpxg.streamlit.app/">Live demo</a><a class="btn" href="https://github.com/Khuzaimaalam2000/core-banking-migration-ai">Code</a></div>
+</section>
+
+<footer><span>© 2026 Khuzaima Alam · <a href="../index.html">Home</a></span><span>More projects: <a href="ai.html">AI</a> · <a href="cybersecurity.html">Cybersecurity</a> · <a href="cloud.html">Cloud</a></span></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

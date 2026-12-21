@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI projects · Khuzaima Alam</title>
+<meta name="description" content="AI projects by Khuzaima Alam: a core banking migration agent, governed LLM operations and a security swarm.">
+<meta name="theme-color" content="#02050B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2302050B'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='%235CC8F5'%3EKA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav>
+ <a class="brand" href="../index.html"><i></i>Khuzaima Alam</a>
+ <button class="menu" aria-expanded="false" aria-label="Menu">Menu</button>
+ <div class="links">
+  <a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a>
+  <span class="sep"></span>
+  <a href="ai.html" class="on" aria-current="page">AI</a><a href="cybersecurity.html">Cybersecurity</a><a href="data.html">Data</a><a href="cloud.html">Cloud</a>
+  <span class="sep"></span>
+  <a href="../index.html#contact">Contact</a>
+ </div>
+</nav>
+
+<section class="hero page">
+ <p class="eyebrow">Projects · AI</p>
+ <h1 class="reveal" style="max-width:20ch">AI a bank could actually approve</h1>
+ <p class="lead reveal">Agents that do real banking work, with the controls around them that a risk team asks for first: human review, evidence, audit trails and measured results.</p>
+ <div class="toc"><a href="#migration">Core banking migration agent</a><a href="#governance">Governed LLM operations</a><a href="#swarm">Security swarm</a></div>
+</section>
+
+<section class="deep project" id="migration">
+ <p class="eyebrow">AI for core banking</p>
+ <h2>An AI agent that migrates core banking data, and knows when to ask a human</h2>
+ <p class="lead">Migrating a bank’s customers, accounts, loans and transactions to a new core is where my consulting years were hardest. I built the copilot I wanted then: Claude maps the legacy data, checks its own assumptions with sandboxed SQL, and sends anything uncertain to a reviewer before a line of migration SQL is written.</p>
+ <div class="btns"><a class="btn fill" href="https://core-banking-migration-ai-2e96pwbeocxd2udzfvzpxg.streamlit.app/">Live demo →</a><a class="btn" href="https://github.com/Khuzaimaalam2000/core-banking-migration-ai">Code on GitHub</a><a class="btn" href="https://github.com/Khuzaimaalam2000/core-banking-migration-ai/blob/main/SECURITY.md">Security review</a></div>
+ <h3 class="sub">Architecture</h3>
+ <div class="flow reveal">
+  <div class="node"><small>Legacy bank</small><b>Profile</b><span>28K synthetic records with real migration problems: mixed date formats, cents vs dollars, undocumented codes, duplicates, orphans</span></div>
+  <div class="arr">→</div>
+  <div class="node hi"><small>Claude agent</small><b>Map + verify</b><ul><li>maps parent tables first so keys line up</li><li>runs read-only SQL to test guesses</li><li>scores its own confidence</li></ul></div>
+  <div class="arr">→</div>
+  <div class="node hi"><small>Human in the loop</small><b>Review gate</b><span>below 0.8 confidence waits for approve, edit or reject; every decision goes to a hash-chained audit log</span></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Claude</small><b>SQL writer</b><span>runs its own SQL in a locked-down sandbox and fixes errors and constraint failures</span></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Sign-off</small><b>Reconcile</b><span>row counts, exact control totals per currency, every amount and currency per row, referential integrity</span></div>
+ </div>
+ <div class="row reveal" style="--min:180px">
+  <div class="big"><b>100%</b><span>of 228,310 migrated values correct</span></div>
+  <div class="big"><b>48.7%</b><span>fuzzy-matching baseline, same 39 fields</span></div>
+  <div class="big"><b>$0.00</b><span>difference in balances, loan and transaction totals</span></div>
+  <div class="big"><b>2 of 39</b><span>fields sent to review; 0 silent errors</span></div>
+ </div>
+ <h3 class="sub">How it got to 100%, one failure at a time</h3>
+ <div class="row reveal" style="--min:220px">
+  <div class="card"><small>Baseline</small><h3>Fuzzy column-name matching</h3><p>Can’t connect <code>date_of_birth</code> to <code>DOB</code>, or tell cents from dollars.</p><span class="out">48.7%</span><small>fields mapped correctly</small></div>
+  <div class="card"><small>Claude, tables mapped one by one</small><h3>Right columns, broken keys</h3><p>Accounts got <code>100001</code> while customers got <code>CU100001</code>, so no account linked to its customer.</p><span class="out">3,099</span><small>accounts orphaned</small></div>
+  <div class="card"><small>+ parent key formats passed down</small><h3>A flagged guess slips through</h3><p>Undocumented transaction codes were guessed, flagged at 0.60 confidence, and wrong. Reconciliation still passed.</p><span class="out">91.2%</span><small>values correct · 20,147 mislabeled</small></div>
+  <div class="card"><small>+ evidence queries</small><h3>The agent checks its own work</h3><p>Claude cross-tabulated the codes against transaction narratives and confirmed all five meanings itself.</p><span class="out">100%</span><small>values correct · confidence 0.60 → 0.92</small></div>
+ </div>
+ <h3 class="sub">Findings</h3>
+ <div class="row reveal" style="--min:260px">
+  <div class="card"><span class="pill">Governance</span><h3>Reconciliation can pass while the data is wrong</h3><p>A wrong label doesn’t change a total. The model flagged its guess; what was missing was a process that forces flags to reach a person. So SQL generation is gated on review.</p></div>
+  <div class="card"><span class="pill">Agents</span><h3>Checking beats being careful</h3><p>A budget of read-only queries cut fields needing review from 5 to 2, for about 3× the tokens. A good trade for a one-time migration.</p></div>
+  <div class="card"><span class="pill">Security</span><h3>Audited twice, then hardened</h3><p>My <a href="#swarm">security swarm</a> found that the SQL writer’s connection could read local files. Every connection that runs model-written SQL is now locked down, reconciliation is exact per currency, and 20 tests guard the fixes.</p></div>
+ </div>
+ <p class="mute small">Python, Claude API, DuckDB, Pydantic, Streamlit · All data is synthetic, generated with a known correct answer so every result can be scored.</p>
+</section>
+
+<section class="abyss project" id="governance">
+ <p class="eyebrow">Capstone · IDS 568 MLOps, UIC</p>
+ <h2>Governed LLM operations: the controls a bank would require first</h2>
+ <p class="lead">A DistilGPT-2 inference server (FastAPI, dynamic batching, caching) with production monitoring and governance around it, and a go/no-go assessment written the way a model-risk team expects to read it.</p>
+ <div class="btns"><a class="btn fill" href="https://khuzaimaalam2000.github.io/llm-monitoring-governance-mlops/">Live dashboard →</a><a class="btn" href="https://github.com/Khuzaimaalam2000/llm-monitoring-governance-mlops">Code on GitHub</a></div>
+ <div class="row reveal" style="--min:220px">
+  <div class="card"><small>Monitor</small><h3>Prometheus + Grafana</h3><p>Latency, throughput, errors, cache hit rate, drift score and memory, across 5 traffic phases.</p></div>
+  <div class="card"><small>Experiment</small><h3>A/B test</h3><p>500 requests per variant, power analysis, t-tests, chi-square and 95% confidence intervals.</p></div>
+  <div class="card"><small>Detect</small><h3>Drift across 8 windows</h3><p>PSI and KS tests flagged prompt length as the leading indicator of degradation.</p></div>
+  <div class="card"><small>Govern</small><h3>Risk packet, checked in CI</h3><p>Model card, lineage, a 22-item risk register, JSON audit trail, risk matrix and a CTO memo. Every push re-runs the experiments and checks the register’s arithmetic.</p></div>
+ </div>
+ <h3 class="sub">Results: ship the optimized server, but not before closing five gaps</h3>
+ <div class="row reveal" style="--min:180px">
+  <div class="big"><b>−67%</b><span>mean latency, 420 → 137 ms (p &lt; 0.001)</span></div>
+  <div class="big"><b>+366%</b><span>throughput, 2.1 → 9.8 requests/s</span></div>
+  <div class="big"><b style="font-size:clamp(30px,3vw,44px)">2.4% → 0.2%</b><span>error rate (χ² p = 0.005)</span></div>
+  <div class="big"><b>22</b><span>risks logged with mitigations; 8 need action now</span></div>
+ </div>
+ <div class="row reveal" style="--min:300px">
+  <div class="card"><h3>Drift shows up before outages do</h3><p>By window 7, prompt length had drifted 144%, errors rose from 2% to 14% and cache hits fell from 65% to 20%, while the server still looked healthy. Retraining was triggered from window 5.</p></div>
+  <div class="card"><h3>CTO memo: five gaps before production</h3><p>Authentication, rate limiting, content moderation, GDPR erasure and hallucination detection. A/B traffic was simulated; the point is the decision process.</p></div>
+  <div class="card"><h3>Governance as code</h3><p>Automated checks caught 7 risk scores that didn’t equal likelihood × severity and a memo that counted 20 risks when the register held 22. Both were fixed, and CI now fails if they drift again.</p></div>
+ </div>
+</section>
+
+<section class="deep project" id="swarm">
+ <p class="eyebrow">AI agents for security review</p>
+ <h2>Security swarm: six AI reviewers audit a codebase, and a seventh tries to prove them wrong</h2>
+ <p class="lead">Specialist Claude agents each review the code from one angle, including a banking-controls reviewer that thinks like internal audit. An independent verifier then checks every finding against the code. I used it to audit my migration agent three times, fixing what it found in between.</p>
+ <div class="btns"><a class="btn fill" href="https://khuzaimaalam2000.github.io/security-swarm/">Live dashboard →</a><a class="btn" href="cybersecurity.html#swarm">Full write-up</a><a class="btn" href="https://github.com/Khuzaimaalam2000/security-swarm">Code on GitHub</a></div>
+ <div class="row reveal" style="--min:200px">
+  <div class="big"><b>6 + 1</b><span>specialist agents plus an independent verifier</span></div>
+  <div class="big"><b>3 rounds</b><span>audit, fix, audit the fixes</span></div>
+  <div class="big"><b>0</b><span>critical or high findings remaining</span></div>
+ </div>
+ <p class="mute small">Python, Claude API (tool use, prompt caching), Pydantic, bandit, pip-audit, detect-secrets</p>
+</section>
+
+<footer><span>© 2026 Khuzaima Alam · <a href="../index.html">Home</a></span><span>More projects: <a href="cybersecurity.html">Cybersecurity</a> · <a href="data.html">Data</a> · <a href="cloud.html">Cloud</a></span></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

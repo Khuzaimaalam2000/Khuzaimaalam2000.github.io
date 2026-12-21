@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity projects · Khuzaima Alam</title>
+<meta name="description" content="Cybersecurity projects by Khuzaima Alam: AI-agent attack detection research, security swarm, bank phishing hunter, finance attack radar and an honest intrusion detector.">
+<meta name="theme-color" content="#02050B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2302050B'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='%235CC8F5'%3EKA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav>
+ <a class="brand" href="../index.html"><i></i>Khuzaima Alam</a>
+ <button class="menu" aria-expanded="false" aria-label="Menu">Menu</button>
+ <div class="links">
+  <a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a>
+  <span class="sep"></span>
+  <a href="ai.html">AI</a><a href="cybersecurity.html" class="on" aria-current="page">Cybersecurity</a><a href="data.html">Data</a><a href="cloud.html">Cloud</a>
+  <span class="sep"></span>
+  <a href="../index.html#contact">Contact</a>
+ </div>
+</nav>
+
+<section class="hero page">
+ <p class="eyebrow">Projects · Cybersecurity</p>
+ <h1 class="reveal" style="max-width:22ch">Security tools that run every day, and research on attacks that don’t need a human</h1>
+ <p class="lead reveal">Four live tools and one research project, focused on what threatens banks: phishing domains, attacks on the finance sector, intrusions that don’t look like the training data, insecure AI code and autonomous AI attackers.</p>
+ <div class="toc"><a href="#research">AI-agent attack detection</a><a href="#swarm">Security swarm</a><a href="#phishing">Bank phishing hunter</a><a href="#radar">Finance attack radar</a><a href="#intrusion">Network intrusion detector</a></div>
+</section>
+
+<section class="deep project" id="research">
+ <p class="eyebrow">Research · AI security</p>
+ <h2>AI agents can now run cyberattacks on their own. Can we catch one at the step it issues the attack?</h2>
+ <h3 class="sub">Architecture</h3>
+ <div class="flow reveal">
+  <div class="node"><small>Attacker</small><b>LangGraph agent</b><span>Claude-driven decide/act loop with HTTP tools</span></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Target</small><b>OWASP Juice Shop</b><span>vulnerable web app in Docker</span></div>
+  <div class="arr">→</div>
+  <div class="node hi"><small>Evidence, time-aligned</small><b>Three streams</b><ul><li>agent decisions &amp; tool calls</li><li>host syscalls (auditd)</li><li>network packets (tcpdump)</li></ul></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Detectors</small><b>RF · XGBoost · Quarry rules</b><span>step-level classifiers vs 10 rules</span></div>
+  <div class="arr">→</div>
+  <div class="node hi"><small>Output</small><b>Step-level alert</b><span>flag the attack as it is issued</span></div>
+ </div>
+ <div class="row reveal" style="--min:220px">
+  <p><b>Honest labels.</b> <span class="mute">Each attack is labeled where it was issued, not where it succeeded.</span></p>
+  <p><b>Causal features.</b> <span class="mute">Only what is known up to the current step.</span></p>
+  <p><b>Grouped CV.</b> <span class="mute">A trial’s steps never sit in both training and test.</span></p>
+ </div>
+ <p class="mute small">510 trials: 235 benign, 275 attacks across 13 categories · Python, LangGraph, scikit-learn, XGBoost, Docker, Cisco Project Quarry · <a href="https://github.com/Khuzaimaalam2000/ai-agent-attack-detection">Code on GitHub →</a></p>
+ <h3 class="sub">Results: fusing agent and system evidence gives the best F1, 0.870</h3>
+ <div class="two">
+  <div class="bars reveal" role="img" aria-label="F1 by evidence and model: fused Random Forest 0.870 best, agent-only Random Forest 0.859, fused XGBoost 0.857, agent-only XGBoost 0.852, Quarry rules 0.830, system-only Random Forest 0.668"
+       data-bars='[["Fused · Random Forest (best)",0.870,"win"],["Agent-only · Random Forest",0.859],["Fused · XGBoost",0.857],["Agent-only · XGBoost",0.852],["Quarry rules · trial-level",0.830],["System-only · Random Forest",0.668]]'></div>
+  <div class="row reveal" style="--min:200px">
+   <div class="big"><b>97%</b><span>of attacks flagged at or before onset (XGBoost; Random Forest 93%)</span></div>
+   <div class="big"><b>0 steps</b><span>median detection delay, both models</span></div>
+   <div class="big"><b>0.901</b><span>precision, fused Random Forest</span></div>
+   <div class="big"><b>0.830</b><span>Quarry rules F1, trial-level (in-sample)</span></div>
+  </div>
+ </div>
+ <p class="mute small">F1 on 510 trials, cross-validation grouped by trial. 95% bootstrap CI for fused Random Forest: 0.841–0.896.</p>
+ <h3 class="sub">Findings</h3>
+ <div class="row reveal" style="--min:260px">
+  <div class="card"><span class="pill">Signal</span><h3>The agent’s own trace carries most of the signal</h3><p>Agent-only reaches 0.859; system telemetry alone only 0.668. Adding system data helps a little, but the gain isn’t yet statistically separable at this sample size.</p></div>
+  <div class="card"><span class="pill">Complementary</span><h3>Rules and models catch different attacks</h3><p>On two attack categories the classifiers miss, my Quarry rules reach full recall. The two work best together.</p></div>
+  <div class="card"><span class="pill">Open problem</span><h3>Unseen attack types: recall falls to 24–30%</h3><p>Ownership attacks like basket and order IDOR need context about who owns a resource. This is the clearest target for future work.</p></div>
+ </div>
+ <p class="mute">I’m preparing this work for journal submission.</p>
+</section>
+
+<section class="abyss project" id="swarm">
+ <div class="meta"><span class="pill live">Live dashboard</span><span class="pill">Application security · AI agents</span></div>
+ <h2>Security swarm: six AI reviewers audit a codebase, and a seventh tries to prove them wrong</h2>
+ <p class="lead">Classic scanners run first: bandit, pip-audit, detect-secrets and a search of every commit for keys that were deleted but are still in the history. Six Claude agents then review the full source, each with its own checklist, including a banking-controls reviewer that thinks like internal audit. An independent verifier tries to disprove every finding against the code, so the swarm doesn’t grade its own work.</p>
+ <div class="btns"><a class="btn fill" href="https://khuzaimaalam2000.github.io/security-swarm/">Live dashboard →</a><a class="btn" href="https://github.com/Khuzaimaalam2000/security-swarm">Code on GitHub</a></div>
+ <h3 class="sub">Architecture</h3>
+ <div class="flow reveal">
+  <div class="node"><small>Evidence</small><b>Scanners</b><span>static analysis, known CVEs, secrets, git history</span></div>
+  <div class="arr">→</div>
+  <div class="node hi"><small>Six agents, one cached context</small><b>Specialist review</b><ul><li>secrets · injection · web app</li><li>LLM & agents (OWASP LLM Top 10)</li><li>supply chain · banking controls</li></ul></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Typed findings</small><b>Merge</b><span>file, lines, quoted code, CWE, fix; duplicates across agents merged</span></div>
+  <div class="arr">→</div>
+  <div class="node hi"><small>Independent</small><b>Verifier</b><span>checks quoted code exists, then confirms, downgrades or rejects</span></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Output</small><b>Report</b><span>REPORT.md, findings.json and a before/after dashboard</span></div>
+ </div>
+ <h3 class="sub">Three audits of my own core banking migration agent</h3>
+ <div class="row reveal" style="--min:230px">
+  <div class="card"><small>Round 1 · before fixes</small><h3>The SQL writer could read local files</h3><p>Model-written SQL ran on a connection with file access, while the README claimed it couldn’t. Also: float reconciliation, an editable audit log, and a review bypass that left no record.</p><span class="out">17 findings</span><small>5 medium · 10 low · 2 info</small></div>
+  <div class="card"><small>Round 2 · auditing the fixes</small><h3>The fixes had holes</h3><p>The new per-currency check grouped both sides by the migrated currency, so GBP mapped to USD still passed. Stripping every hash made the new audit chain look valid.</p><span class="out">19 findings</span><small>3 confirmed, including 2 in my fixes</small></div>
+  <div class="card"><small>Round 3 · after both rounds</small><h3>No injection findings left</h3><p>What remains is production design: login and maker-checker, customer data sent to the model, and an audit chain with no external anchor. These are documented as accepted risks for a synthetic-data demo.</p><span class="out">16 findings</span><small>0 critical or high · 4 medium</small></div>
+ </div>
+ <div class="row reveal" style="--min:260px">
+  <div class="card"><span class="pill">Lesson</span><h3>Counts don’t fall, findings change</h3><p>Each audit also reviews the code the last fixes added. The useful view is which issues disappear and which new ones appear.</p></div>
+  <div class="card"><span class="pill">Lesson</span><h3>The banking reviewer earned its place</h3><p>The currency-mapping gap was a reconciliation flaw, not a classic vulnerability. Generic security checklists would not have looked for it.</p></div>
+ </div>
+ <p class="mute small">Python, Claude API (tool use, prompt caching), Pydantic, bandit, pip-audit, detect-secrets · about 400,000 cached input tokens per audit</p>
+</section>
+
+<section class="deep project" id="phishing">
+ <div class="meta"><span class="pill live">Live, updated daily</span><span class="pill">Threat intelligence</span></div>
+ <h2>Bank phishing hunter: every look-alike domain of the 10 largest US banks, scored daily</h2>
+ <p class="lead">Phishing starts with a domain that looks like the bank’s. Every morning a GitHub Actions job generates thousands of look-alikes of chase.com, bankofamerica.com, wellsfargo.com and seven more, checks which are registered, and scores each one with reasons an analyst can read.</p>
+ <div class="btns"><a class="btn fill" href="https://khuzaimaalam2000.github.io/bank-phish-hunter/">Live dashboard →</a><a class="btn" href="https://github.com/Khuzaimaalam2000/bank-phish-hunter">Code on GitHub</a></div>
+ <h3 class="sub">Architecture</h3>
+ <div class="flow four reveal">
+  <div class="node"><small>Generate</small><b>dnstwist</b><span>typos, homoglyphs, bit flips, swapped TLDs and words like “login” or “secure”</span></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Check</small><b>DNS, WHOIS, web</b><span>live site, mail servers, registration date, page similarity to the real bank</span></div>
+  <div class="arr">→</div>
+  <div class="node hi"><small>Explainable score</small><b>0–100 with reasons</b><ul><li>+ mail server, fresh registration, homoglyphs</li><li>+ batches from one registrar</li><li>− bank-owned or parked</li></ul></div>
+  <div class="arr">→</div>
+  <div class="node"><small>Daily</small><b>History + alerts</b><span>SQLite history, Discord or email alerts, dashboard on GitHub Pages</span></div>
+ </div>
+ <div class="row reveal" style="--min:180px">
+  <div class="big"><b>1,400+</b><span>registered look-alikes tracked</span></div>
+  <div class="big"><b>~320</b><span>identified as bank-owned defensive registrations</span></div>
+  <div class="big"><b>Daily</b><span>scan, scoring and dashboard, no server needed</span></div>
+ </div>
+ <h3 class="sub">What real data taught the scoring</h3>
+ <div class="row reveal" style="--min:260px">
+  <div class="card"><span class="pill">Noise</span><h3>Most look-alikes belong to the banks</h3><p>Brand-protection registrars like MarkMonitor and CSC hold hundreds of them. Recognizing those, and domains sharing the bank’s own name servers, removed most false alarms.</p></div>
+  <div class="card"><span class="pill">False positive</span><h3>Parking pages look like a bank</h3><p>46 parked Capital One look-alikes scored 52% similar to the real homepage because they share a template. Similarity now only counts for live or freshly registered sites.</p></div>
+  <div class="card"><span class="pill">Signal</span><h3>Homoglyphs in batches</h3><p>The top-scoring domain used a Unicode letter to fake “usbank”, and was registered the same day as other look-alikes from one registrar. Batch detection now raises those scores.</p></div>
+ </div>
+ <p class="mute small">Python, dnstwist, SQLite, GitHub Actions, GitHub Pages</p>
+</section>
+
+<section class="abyss project" id="radar">
+ <div class="meta"><span class="pill live">Live, refreshed every 6 hours</span><span class="pill">Threat intelligence · Data</span></div>
+ <h2>Finance attack radar: how much of the internet’s attack traffic targets finance, and is it changing?</h2>
+ <p class="lead">A dashboard built on Cloudflare Radar’s API. Every six hours it collects application-layer and DDoS attack data, compares the finance sector with every other industry, maps where attacks come from and go, and flags unusual spikes.</p>
+ <div class="btns"><a class="btn fill" href="https://khuzaimaalam2000.github.io/finance-attack-radar/">Live dashboard →</a><a class="btn" href="https://github.com/Khuzaimaalam2000/finance-attack-radar">Code on GitHub</a></div>
+ <div class="row reveal" style="--min:220px">
+  <div class="card"><small>Collect</small><h3>12 Radar endpoints</h3><p>Attack share by industry and sector, mitigation products, origin and target countries, and hourly time series.</p></div>
+  <div class="card"><small>Spotlight</small><h3>Finance vs everyone</h3><p>Share and rank of the finance sector and of financial services, with daily history.</p></div>
+  <div class="card"><small>Detect</small><h3>Robust spikes</h3><p>A spike needs to be at least 2× the median and 6 median absolute deviations above it. It caught a 7.2× DDoS spike on Dec 20.</p></div>
+  <div class="card"><small>Show</small><h3>D3 world map</h3><p>Where attacks originate and land, plus movers and the attack-mitigation mix.</p></div>
+ </div>
+ <h3 class="sub">Honest numbers</h3>
+ <div class="row reveal" style="--min:260px">
+  <div class="card"><h3>Partial hours lie</h3><p>The newest hour and today’s date are still counting, so they made every chart end in a false drop. Both are excluded.</p></div>
+  <div class="card"><h3>“Other” isn’t an industry</h3><p>Radar’s catch-all bucket inflated every rank. Ranks are computed without it, and say how many sectors they’re out of.</p></div>
+  <div class="card"><h3>Shares, not counts</h3><p>Radar publishes normalized data, so the dashboard labels shares and relative activity as such and never presents them as attack counts.</p></div>
+ </div>
+ <p class="mute small">Python (standard library), Cloudflare Radar API, SQLite, D3.js, GitHub Actions, GitHub Pages</p>
+</section>
+
+<section class="deep project" id="intrusion">
+ <div class="meta"><span class="pill live">Live dashboard</span><span class="pill">Machine learning · Network security</span></div>
+ <h2>Network intrusion detector: 99.9% the usual way, 40.7% on attacks it has never seen</h2>
+ <p class="lead">Most projects on the CICIDS2017 benchmark shuffle five days of traffic and report about 99.9% accuracy. I reproduced that, then trained only on Monday to Wednesday and tested on Thursday and Friday, where every attack type is new. The alert threshold is set by a SOC’s budget of 500 false alarms a day, not by accuracy.</p>
+ <div class="btns"><a class="btn fill" href="https://khuzaimaalam2000.github.io/network-intrusion-detector/">Live dashboard →</a><a class="btn" href="https://github.com/Khuzaimaalam2000/network-intrusion-detector">Code on GitHub</a></div>
+ <div class="row reveal" style="--min:180px">
+  <div class="big"><b>99.9%</b><span>attacks caught, random 70/30 split</span></div>
+  <div class="big"><b>40.7%</b><span>attacks caught, unseen attack types</span></div>
+  <div class="big"><b>3 of 7</b><span>new attack types almost entirely missed</span></div>
+  <div class="big"><b>6.8×</b><span>anomaly model’s false alarms vs its budget</span></div>
+ </div>
+ <h3 class="sub">Share of each Thursday and Friday attack caught by the day-split model</h3>
+ <div class="bars reveal" data-max="1" data-digits="1" data-scale="100" data-suffix="%" role="img" aria-label="Day-split recall: XSS 96.9%, web brute force 94.6%, SQL injection 90.5%, DDoS 68.7%, port scan 0.9%, botnet 0%, infiltration 0%"
+      data-bars='[["Web attack · XSS",0.969,"win"],["Web attack · brute force",0.946,"win"],["Web attack · SQL injection",0.905,"win"],["DDoS",0.687,"win"],["Port scan",0.009,"bad"],["Botnet",0.0,"bad"],["Infiltration",0.0,"bad"]]'></div>
+ <p class="mute small">Share of each attack’s flows that raised an alert. The model never saw any of these attack types in training.</p>
+ <h3 class="sub">Findings</h3>
+ <div class="row reveal" style="--min:260px">
+  <div class="card"><span class="pill">Evaluation</span><h3>A random split measures memory</h3><p>Near-copies of the same attack land in training and test. On new attack types the same model catches 40.7%.</p></div>
+  <div class="card"><span class="pill">Features</span><h3>Some attacks only show across many flows</h3><p>A port-scan probe is one small, normal connection. The pattern is in how many ports one host touches, which needs per-host features over time.</p></div>
+  <div class="card"><span class="pill">Drift</span><h3>Normal traffic changes day to day</h3><p>An anomaly model calibrated to 500 false alarms on Monday raised 3,395 a day on Thursday and Friday, and caught 0.01% of attacks.</p></div>
+ </div>
+ <p class="mute small">2.56M flows after removing 2,867 rows with infinite values and 264,974 duplicates · Python, pandas, scikit-learn, D3.js · the destination port carries most of the signal, which an attacker can change</p>
+</section>
+
+<footer><span>© 2026 Khuzaima Alam · <a href="../index.html">Home</a></span><span>More projects: <a href="ai.html">AI</a> · <a href="data.html">Data</a> · <a href="cloud.html">Cloud</a></span></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

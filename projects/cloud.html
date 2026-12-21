@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud projects · Khuzaima Alam</title>
+<meta name="description" content="Cloud and automation by Khuzaima Alam: core banking on AWS and OpenShift, and pipelines that keep projects live.">
+<meta name="theme-color" content="#02050B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2302050B'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='%235CC8F5'%3EKA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav>
+ <a class="brand" href="../index.html"><i></i>Khuzaima Alam</a>
+ <button class="menu" aria-expanded="false" aria-label="Menu">Menu</button>
+ <div class="links">
+  <a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a>
+  <span class="sep"></span>
+  <a href="ai.html">AI</a><a href="cybersecurity.html">Cybersecurity</a><a href="data.html">Data</a><a href="cloud.html" class="on" aria-current="page">Cloud</a>
+  <span class="sep"></span>
+  <a href="../index.html#contact">Contact</a>
+ </div>
+</nav>
+
+<section class="hero page">
+ <p class="eyebrow">Projects · Cloud</p>
+ <h1 class="reveal" style="max-width:22ch">From core banking on AWS to pipelines that run themselves</h1>
+ <p class="lead reveal">At Systems Limited I worked on moving bank cores to the cloud and to containers. In my own projects, scheduled jobs and managed hosting keep my projects live with no server to look after.</p>
+ <div class="toc"><a href="#banking-cloud">Core banking in the cloud</a><a href="#automation">Automation in production</a><a href="#certifications">Certifications</a></div>
+</section>
+
+<section class="deep project" id="banking-cloud">
+ <p class="eyebrow">Professional · Systems Limited, 2023–2025</p>
+ <h2>Core banking platforms moved to AWS and Red Hat OpenShift</h2>
+ <div class="row reveal" style="--min:260px">
+  <div class="card"><small>AWS · Red Hat OpenShift</small><h3>Banque Al Misr UAE</h3><p>The Middle East’s first T24 core and Infinity digital banking stack on AWS, with Temenos Payments Hub across SWIFT MT &amp; MX (ISO 20022), RTGS, ACH and instant payments.</p><span class="out">60+</span><small>systems integrated</small></div>
+  <div class="card"><small>VM → Red Hat OpenShift</small><h3>Vietnam Prosperity Bank</h3><p>Temenos core banking modernization through a VM-to-OpenShift migration, passing penetration testing and load tests at 150% of peak volume.</p><span class="out">8%</span><small>under budget</small></div>
+  <div class="card"><small>CI pipelines · multi-company T24</small><h3>Banque Al Misr Djibouti &amp; Somalia</h3><p>Two countries’ operations on one environment. Automated testing and CI pipelines raised deployment success.</p><span class="out">98%</span><small>deployment success</small></div>
+ </div>
+ <p class="mute small">More on these programs in <a href="../index.html#experience">Experience</a>.</p>
+</section>
+
+<section class="abyss project" id="automation">
+ <p class="eyebrow">My projects · automation in production</p>
+ <h2>Scheduled jobs, CI checks and deployments that keep my projects live</h2>
+ <p class="lead">No servers to maintain: each project runs on a schedule or on every push, stores its own history, and publishes itself. Secrets live in repository or platform settings, never in code.</p>
+ <div class="row reveal" style="--min:250px">
+  <div class="card"><span class="pill live">Daily</span><h3>Bank phishing hunter</h3><p>A GitHub Actions cron job scans look-alike domains, updates the SQLite history, commits the new dashboard and republishes GitHub Pages.</p><a class="also" href="cybersecurity.html#phishing">Project →</a></div>
+  <div class="card"><span class="pill live">Every 6 hours</span><h3>Finance attack radar</h3><p>Pulls the Cloudflare Radar API with a token stored as a repository secret, then rebuilds and republishes the dashboard.</p><a class="also" href="cybersecurity.html#radar">Project →</a></div>
+  <div class="card"><span class="pill live">On every push + weekly</span><h3>Governed LLM operations</h3><p>A verify job runs the tests, checks the risk register and re-runs the seeded experiments. Only if all pass does a deploy job publish the dashboard.</p><a class="also" href="ai.html#governance">Project →</a></div>
+  <div class="card"><span class="pill live">Managed hosting</span><h3>Core banking migration agent</h3><p>Deployed on Streamlit Community Cloud with pinned dependencies and a demo mode that disables paid API calls when no key is configured.</p><a class="also" href="ai.html#migration">Project →</a></div>
+ </div>
+</section>
+
+<section class="deep project" id="certifications">
+ <p class="eyebrow">Certifications and tools</p>
+ <h2>Cloud and platform credentials</h2>
+ <div class="row reveal" style="--min:220px">
+  <div class="card"><h3>AWS Cloud Practitioner</h3><small>Amazon Web Services</small></div>
+  <div class="card"><h3>SnowPro Associate: Platform</h3><small>Snowflake</small></div>
+  <div class="card"><h3>Zscaler Zero Trust Cyber Associate</h3><small>Zscaler</small></div>
+  <div class="card"><h3>Temenos Implementation Methodology</h3><small>Temenos</small></div>
+ </div>
+ <p class="mute small">Also used: Azure, GCP Cloud Run, Docker, Red Hat OpenShift, GitHub Actions, GitHub Pages, Streamlit Community Cloud, Prometheus, Grafana</p>
+</section>
+
+<footer><span>© 2026 Khuzaima Alam · <a href="../index.html">Home</a></span><span>More projects: <a href="ai.html">AI</a> · <a href="cybersecurity.html">Cybersecurity</a> · <a href="data.html">Data</a></span></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

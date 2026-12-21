@@ -4,95 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khuzaima Alam · Portfolio</title>
-<meta name="description" content="Khuzaima Alam: MS MIS at UIC. Core banking systems experience, an AI agent for core banking migration, AI security research and governed LLM operations.">
+<meta name="description" content="Khuzaima Alam: MS MIS at UIC (3.89 GPA). Core banking systems experience, AI for banking, AI security research and live cybersecurity tools.">
+<meta name="theme-color" content="#02050B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2302050B'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='%235CC8F5'%3EKA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#111312;--paper:#FAFBF8;--mint:#B8F5D0;--green:#17734A;--bright:#2BBF74;--mute:#4A524D;--dmute:#BFCBC4;--line:#D9DDD8;--card:#fff;--dcard:#1C1F1D;--dline:#2E332F}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;font:17px/1.55 Inter,Arial,sans-serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3{font-family:"Space Grotesk",Verdana,sans-serif;font-weight:700;margin:0;line-height:1.08;letter-spacing:-.01em}
-h1{font-size:clamp(36px,5.6vw,72px)}
-h2{font-size:clamp(28px,3.8vw,48px);max-width:30ch}
-h3{font-size:20px}
-p{margin:0}
-a{color:inherit}
-nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,5vw,64px);background:rgba(250,251,248,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav b{font-family:"Space Grotesk",sans-serif}
-nav div{display:flex;gap:22px;font-size:15px}
-nav div a{text-decoration:none;color:var(--mute)}
-nav div a.on{color:var(--ink);font-weight:600}
-section{display:flex;flex-direction:column;gap:26px;padding:104px clamp(20px,6vw,96px) 88px}
-section#top{min-height:92vh;justify-content:center}
-h3.sub{font-size:clamp(20px,2vw,26px);margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
-.dark h3.sub{border-color:var(--dline)}
-section.dark{background:var(--ink);color:var(--paper)}
-section.mint{background:var(--mint)}
-section.alt{background:#F1F3EF}
-.eyebrow{font:600 14px "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
-.dark .eyebrow{color:var(--mint)}
-.lead{font-size:clamp(17px,1.6vw,21px);color:var(--mute);max-width:62ch}
-.dark .lead,.dark .mute{color:var(--dmute)}
-.mute{color:var(--mute)}
-.row{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,220px)),1fr))}
-.big{border-top:3px solid var(--ink);padding-top:14px}
-.dark .big{border-color:var(--mint)}
-.big b{display:block;font:700 clamp(34px,4vw,56px)/1 "Space Grotesk",sans-serif}
-.big span{display:block;margin-top:8px;font-size:15px;color:var(--mute)}
-.dark .big span{color:var(--dmute)}
-.card{background:var(--card);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
-.dark .card{background:var(--dcard);border-color:var(--dline)}
-.card small{color:var(--mute);font-size:14px}
-.dark .card small{color:var(--dmute)}
-.card .out{font:700 30px/1 "Space Grotesk",sans-serif;margin-top:auto;padding-top:10px}
-.card p{font-size:16px}
-.stage{border:1.5px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
-.stage small{color:var(--mute);font-size:13px}
-.stage b{font:700 19px "Space Grotesk",sans-serif}
-.stage em{font-style:normal;font-weight:600;margin-top:auto;font-size:15px}
-.stage.now{background:var(--ink);color:var(--mint)}
-.stage.now small{color:var(--dmute)}
-.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1.25fr auto 1fr auto 1fr;align-items:stretch;gap:10px}
-.flow .arr{align-self:center;font-size:26px;color:var(--green)}
-.node{border:1.5px solid var(--ink);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px}
-.node small{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
-.node b{font:700 18px "Space Grotesk",sans-serif}
-.node span{font-size:14px;color:var(--mute)}
-.node.hi{background:var(--ink);color:var(--paper)}
-.node.hi small,.node.hi span,.node.hi ul{color:var(--dmute)}
-.node.hi b{color:var(--mint)}
-.node ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
-.bars{display:flex;flex-direction:column;gap:12px}
-.bar{display:grid;grid-template-columns:minmax(150px,240px) 1fr 56px;align-items:center;gap:14px;font-size:15px}
-.bar i{display:block;height:14px;background:var(--line)}
-.bar i s{display:block;height:100%;background:var(--ink)}
-.bar.win{font-weight:600}.bar.win i s{background:var(--bright)}
-.bar b{font-family:"Space Grotesk",sans-serif;text-align:right}
-.pill{display:inline-block;align-self:flex-start;background:var(--mint);color:var(--ink);font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px}
-.two{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
-code{font:14px/1.4 ui-monospace,Menlo,monospace;background:rgba(17,19,18,.06);padding:1px 5px}
-ul.papers{margin:6px 0 0;padding-left:20px;font-size:15px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{border:1.5px solid var(--ink);padding:12px 20px;text-decoration:none;font-weight:600}
-.btn.fill{background:var(--ink);color:var(--paper)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-@media (max-width:900px){nav div{display:none}section{padding:80px 20px 56px}.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);justify-self:center}.bar{grid-template-columns:1fr 48px}.bar i{grid-column:1/-1;order:3}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<nav><b>Khuzaima Alam</b><div><a href="#banking">Banking</a><a href="#migration">Migration</a><a href="#research">Research</a><a href="#project">Project</a><a href="#now">Now</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav>
+ <a class="brand" href="index.html"><i></i>Khuzaima Alam</a>
+ <button class="menu" aria-expanded="false" aria-label="Menu">Menu</button>
+ <div class="links">
+  <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#now">Now</a><a href="#skills">Skills</a>
+  <span class="sep"></span>
+  <a href="projects/ai.html">AI</a><a href="projects/cybersecurity.html">Cybersecurity</a><a href="projects/data.html">Data</a><a href="projects/cloud.html">Cloud</a>
+  <span class="sep"></span>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
 
-<section class="mint" id="top">
+<section class="hero" id="top">
  <p class="eyebrow">Portfolio</p>
  <h1 class="reveal">I’ve shipped core banking systems. Now I build AI that banks can trust.</h1>
- <p class="lead reveal" style="color:var(--ink)">Syed Muhammad Khuzaima Alam · MS Management Information Systems, University of Illinois Chicago (3.86 GPA, 2027)</p>
- <div class="row reveal" style="--min:200px;max-width:900px">
-  <p><b>9 banks</b> · core banking</p><p><b>228K values</b> · AI-migrated, 100% correct</p><p><b>510 trials</b> · AI-agent attack research</p><p><b>−67% latency</b> · governed LLM ops</p>
+ <p class="lead ink reveal">Syed Muhammad Khuzaima Alam · MS Management Information Systems, University of Illinois Chicago (3.89 GPA, 2027)</p>
+ <div class="stat-strip reveal">
+  <p><b>9 banks</b> · core banking</p><p><b>228K values</b> · AI-migrated, 100% correct</p><p><b>510 trials</b> · AI-agent attack research</p><p><b>4 live tools</b> · cybersecurity</p>
  </div>
- <h3 class="sub" style="border-color:rgba(17,19,18,.15)">My path: from banking systems to trustworthy AI</h3>
+ <div class="btns reveal"><a class="btn fill" href="#projects">See the projects</a><a class="btn" href="#experience">Experience</a><a class="btn" href="https://github.com/Khuzaimaalam2000">GitHub</a></div>
+ <h3 class="sub">My path: from banking systems to trustworthy AI</h3>
  <div class="row reveal" style="--min:150px">
   <div class="stage"><small>01 · Paymo</small><b>Fintech product</b><em>+24% Q1 revenue</em></div>
   <div class="stage"><small>02 · Temenos T24</small><b>Core banking</b><em>9 banks</em></div>
@@ -101,10 +41,11 @@ ul.papers{margin:6px 0 0;padding-left:20px;font-size:15px}
   <div class="stage now"><small>05 · Capstone</small><b>AI governance</b><em>−67% latency</em></div>
   <div class="stage now"><small>06 · Research</small><b>AI security</b><em>F1 0.870</em></div>
  </div>
- <p class="lead" style="color:var(--ink)">Each step taught me what a regulated institution needs before it trusts a system: controls, evidence, and someone accountable for both.</p>
+ <p class="lead ink">Each step taught me what a regulated institution needs before it trusts a system: controls, evidence, and someone accountable for both.</p>
+ <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C240 20 480 120 720 70 S1200 20 1440 70 V120 H0Z" fill="#071226"/><path d="M0 90 C240 50 480 130 720 90 S1200 50 1440 90 V120 H0Z" fill="#0B1D3F" opacity=".6"/></svg>
 </section>
 
-<section class="dark" id="banking">
+<section class="deep" id="experience">
  <p class="eyebrow">Banking transformation · Systems Limited, 2023–2025</p>
  <h2>Core banking programs for 9 banks across the Middle East, Africa and Asia</h2>
  <p class="lead">As Junior Consultant in the Banking &amp; Financial Services PMO, I ran RACI matrices, RAID registers, change control, capacity planning and C-level reporting for the systems that hold a bank’s accounts, ledgers and payments.</p>
@@ -123,7 +64,7 @@ ul.papers{margin:6px 0 0;padding-left:20px;font-size:15px}
   <div class="card"><small>Model Bank + 2,000 man-day customization</small><h3>Dukhan Bank, Qatar</h3><p>Coordinated Qatar’s first Model Bank implementation at Systems Limited across McKinsey, Temenos and the bank’s teams, and modernized payments across SWIFT (ISO 20022), RTGS and ACH, including Qatar’s national instant payment scheme.</p><span class="out">2,000</span><small>man-days of customization</small></div>
   <div class="card"><small>VM → Red Hat OpenShift</small><h3>Vietnam Prosperity Bank</h3><p>Temenos core banking modernization through a VM-to-OpenShift migration, passing penetration testing and load tests at 150% of peak volume.</p><span class="out">8%</span><small>under budget</small></div>
  </div>
- <p class="mute" style="font-size:15px">Also: Al Khaliji France, Dubai Islamic Bank, Emirates Development Bank, National Bank of Fujairah, Invest Bank UAE</p>
+ <p class="mute small">Also: Al Khaliji France, Dubai Islamic Bank, Emirates Development Bank, National Bank of Fujairah, Invest Bank UAE</p>
  <h3 class="sub">Before consulting: fintech product and tech sales</h3>
  <div class="row reveal" style="--min:320px">
   <div class="card"><small>Paymo, fintech payments app · Sep 2022–Jul 2023</small><h3>Product Manager</h3><p>Shaped the go-to-market plan from market demand and user behavior, reaching a 70% activation rate among sign-ups. Launched an event payments feature for in-app ticket purchases.</p><span class="out">+38% active users · +24% Q1 revenue</span></div>
@@ -131,111 +72,25 @@ ul.papers{margin:6px 0 0;padding-left:20px;font-size:15px}
  </div>
 </section>
 
-<section class="alt" id="migration">
- <p class="eyebrow">Project · AI for core banking</p>
- <h2>An AI agent that migrates core banking data, and knows when to ask a human</h2>
- <p class="lead">Migrating a bank’s customers, accounts, loans and transactions to a new core is where my consulting years were hardest. I built the copilot I wanted then: Claude maps the legacy data, checks its own assumptions with sandboxed SQL, and sends anything uncertain to a reviewer before a line of migration SQL is written.</p>
- <div class="btns"><a class="btn fill" href="https://core-banking-migration-ai-2e96pwbeocxd2udzfvzpxg.streamlit.app/">Live demo →</a><a class="btn" href="https://github.com/Khuzaimaalam2000/core-banking-migration-ai">Code on GitHub</a></div>
- <h3 class="sub">Architecture</h3>
- <div class="flow reveal">
-  <div class="node"><small>Legacy bank</small><b>Profile</b><span>28K synthetic records with real migration problems: mixed date formats, cents vs dollars, undocumented codes, duplicates, orphans</span></div>
-  <div class="arr">→</div>
-  <div class="node hi"><small>Claude agent</small><b>Map + verify</b><ul><li>maps parent tables first so keys line up</li><li>runs read-only SQL to test guesses</li><li>scores its own confidence</li></ul></div>
-  <div class="arr">→</div>
-  <div class="node hi"><small>Human in the loop</small><b>Review gate</b><span>below 0.8 confidence waits for approve, edit or reject; every decision goes to an audit log</span></div>
-  <div class="arr">→</div>
-  <div class="node"><small>Claude</small><b>SQL writer</b><span>runs its own SQL and fixes errors and constraint failures</span></div>
-  <div class="arr">→</div>
-  <div class="node"><small>Sign-off</small><b>Reconcile</b><span>row counts, control totals, referential integrity</span></div>
+<section class="abyss" id="projects">
+ <p class="eyebrow">Projects</p>
+ <h2>Built, measured and live: AI, security, data and cloud</h2>
+ <p class="lead">Every project runs on real or carefully generated data, reports what didn’t work as well as what did, and has code you can read. Most have a live page.</p>
+ <div class="row reveal" style="--min:250px">
+  <a class="card tile" href="projects/ai.html"><span class="count">3 projects</span><h3>AI</h3><p>An agent that migrates core banking data and asks a human when unsure, governed LLM operations, and AI reviewers that audit code.</p><span class="go">Explore AI →</span></a>
+  <a class="card tile" href="projects/cybersecurity.html"><span class="count">5 projects · 4 live</span><h3>Cybersecurity</h3><p>Detecting AI-agent attacks, hunting bank phishing domains, tracking attacks on finance, an honest intrusion detector and a security swarm.</p><span class="go">Explore cybersecurity →</span></a>
+  <a class="card tile" href="projects/data.html"><span class="count">4 projects</span><h3>Data</h3><p>Evaluating ML on 2.56M network flows, a 6-hourly threat-data pipeline, A/B testing and drift statistics, and exact migration reconciliation.</p><span class="go">Explore data →</span></a>
+  <a class="card tile" href="projects/cloud.html"><span class="count">Cloud and automation</span><h3>Cloud</h3><p>Core banking on AWS and OpenShift, and the scheduled pipelines and deployments that keep my projects live.</p><span class="go">Explore cloud →</span></a>
  </div>
- <div class="row reveal" style="--min:180px">
-  <div class="big"><b>100%</b><span>of 228,310 migrated values correct</span></div>
-  <div class="big"><b>48.7%</b><span>fuzzy-matching baseline, same 39 fields</span></div>
-  <div class="big"><b>$0.00</b><span>difference in balances, loan and transaction totals</span></div>
-  <div class="big"><b>2 of 39</b><span>fields sent to review; 0 silent errors</span></div>
- </div>
- <h3 class="sub">How it got to 100%, one failure at a time</h3>
- <div class="row reveal" style="--min:220px">
-  <div class="card"><small>Baseline</small><h3>Fuzzy column-name matching</h3><p>Can’t connect <code>date_of_birth</code> to <code>DOB</code>, or tell cents from dollars.</p><span class="out">48.7%</span><small>fields mapped correctly</small></div>
-  <div class="card"><small>Claude, tables mapped one by one</small><h3>Right columns, broken keys</h3><p>Accounts got <code>100001</code> while customers got <code>CU100001</code>, so no account linked to its customer.</p><span class="out">3,099</span><small>accounts orphaned</small></div>
-  <div class="card"><small>+ parent key formats passed down</small><h3>A flagged guess slips through</h3><p>Undocumented transaction codes were guessed, flagged at 0.60 confidence, and wrong. Reconciliation still passed.</p><span class="out">91.2%</span><small>values correct · 20,147 mislabeled</small></div>
-  <div class="card"><small>+ evidence queries</small><h3>The agent checks its own work</h3><p>Claude cross-tabulated the codes against transaction narratives and confirmed all five meanings itself.</p><span class="out">100%</span><small>values correct · confidence 0.60 → 0.92</small></div>
- </div>
- <h3 class="sub">Findings</h3>
+ <h3 class="sub">Featured</h3>
  <div class="row reveal" style="--min:260px">
-  <div class="card"><span class="pill">Governance</span><h3>Reconciliation can pass while the data is wrong</h3><p>A wrong label doesn’t change a total. The model flagged its guess; what was missing was a process that forces flags to reach a person. So SQL generation is gated on review.</p></div>
-  <div class="card"><span class="pill">Agents</span><h3>Checking beats being careful</h3><p>A budget of read-only queries cut fields needing review from 5 to 2, for about 3× the tokens. A good trade for a one-time migration.</p></div>
-  <div class="card"><span class="pill">Security</span><h3>Model-written SQL runs in a sandbox</h3><p>Read-only, one statement per call, file and network access disabled and locked. Attempts to read local files, delete rows or chain statements are blocked.</p></div>
- </div>
- <p class="mute" style="font-size:15px">Python, Claude API, DuckDB, Pydantic, Streamlit · All data is synthetic, generated with a known correct answer so every result can be scored.</p>
-</section>
-
-<section id="research">
- <p class="eyebrow">Research · AI security</p>
- <h2>AI agents can now run cyberattacks on their own. Can we catch one at the step it issues the attack?</h2>
- <h3 class="sub">Architecture</h3>
- <div class="flow reveal">
-  <div class="node"><small>Attacker</small><b>LangGraph agent</b><span>Claude-driven decide/act loop with HTTP tools</span></div>
-  <div class="arr">→</div>
-  <div class="node"><small>Target</small><b>OWASP Juice Shop</b><span>vulnerable web app in Docker</span></div>
-  <div class="arr">→</div>
-  <div class="node hi"><small>Evidence, time-aligned</small><b>Three streams</b><ul><li>agent decisions &amp; tool calls</li><li>host syscalls (auditd)</li><li>network packets (tcpdump)</li></ul></div>
-  <div class="arr">→</div>
-  <div class="node"><small>Detectors</small><b>RF · XGBoost · Quarry rules</b><span>step-level classifiers vs 10 rules</span></div>
-  <div class="arr">→</div>
-  <div class="node hi"><small>Output</small><b>Step-level alert</b><span>flag the attack as it is issued</span></div>
- </div>
- <div class="row reveal" style="--min:220px">
-  <p><b>Honest labels.</b> <span class="mute">Each attack is labeled where it was issued, not where it succeeded.</span></p>
-  <p><b>Causal features.</b> <span class="mute">Only what is known up to the current step.</span></p>
-  <p><b>Grouped CV.</b> <span class="mute">A trial’s steps never sit in both training and test.</span></p>
- </div>
- <p class="mute" style="font-size:15px">510 trials: 235 benign, 275 attacks across 13 categories · Python, LangGraph, scikit-learn, XGBoost, Docker, Cisco Project Quarry · <a href="https://github.com/Khuzaimaalam2000/ai-agent-attack-detection">Code on GitHub →</a></p>
- <h3 class="sub">Results: fusing agent and system evidence gives the best F1, 0.870</h3>
- <div class="two">
-  <div class="bars reveal" role="img" aria-label="F1 by evidence and model: fused Random Forest 0.870 best, agent-only Random Forest 0.859, fused XGBoost 0.857, agent-only XGBoost 0.852, Quarry rules 0.830, system-only Random Forest 0.668"></div>
-  <div class="row reveal" style="--min:200px">
-   <div class="big"><b>97%</b><span>of attacks flagged at or before onset (XGBoost; Random Forest 93%)</span></div>
-   <div class="big"><b>0 steps</b><span>median detection delay, both models</span></div>
-   <div class="big"><b>0.901</b><span>precision, fused Random Forest</span></div>
-   <div class="big"><b>0.830</b><span>Quarry rules F1, trial-level (in-sample)</span></div>
-  </div>
- </div>
- <p class="mute" style="font-size:15px">F1 on 510 trials, cross-validation grouped by trial. 95% bootstrap CI for fused Random Forest: 0.841–0.896.</p>
- <h3 class="sub">Findings</h3>
- <div class="row reveal" style="--min:260px">
-  <div class="card"><span class="pill">Signal</span><h3>The agent’s own trace carries most of the signal</h3><p>Agent-only reaches 0.859; system telemetry alone only 0.668. Adding system data helps a little, but the gain isn’t yet statistically separable at this sample size.</p></div>
-  <div class="card"><span class="pill">Complementary</span><h3>Rules and models catch different attacks</h3><p>On two attack categories the classifiers miss, my Quarry rules reach full recall. The two work best together.</p></div>
-  <div class="card"><span class="pill">Open problem</span><h3>Unseen attack types: recall falls to 24–30%</h3><p>Ownership attacks like basket and order IDOR need context about who owns a resource. This is the clearest target for future work.</p></div>
- </div>
- <p class="mute">I’m preparing this work for journal submission.</p>
-</section>
-
-<section class="dark" id="project">
- <p class="eyebrow">Capstone · IDS 568 MLOps, UIC</p>
- <h2>Governed LLM operations: the controls a bank would require first</h2>
- <p class="lead">A DistilGPT-2 inference server (FastAPI, dynamic batching, caching) with production monitoring and governance around it, and a go/no-go assessment written the way a model-risk team expects to read it.</p>
- <div class="row reveal" style="--min:220px">
-  <div class="card"><small>Monitor</small><h3>Prometheus + Grafana</h3><p>Latency, throughput, errors, cache hit rate, drift score and memory, across 5 traffic phases.</p></div>
-  <div class="card"><small>Experiment</small><h3>A/B test</h3><p>500 requests per variant, power analysis, t-tests, chi-square and 95% confidence intervals.</p></div>
-  <div class="card"><small>Detect</small><h3>Drift across 8 windows</h3><p>PSI and KS tests flagged prompt length as the leading indicator of degradation.</p></div>
-  <div class="card"><small>Govern</small><h3>Risk packet</h3><p>Model card, lineage diagram, 20-item risk register, JSON audit trail, risk matrix and a CTO memo.</p></div>
- </div>
- <p class="mute" style="font-size:15px"><a href="https://github.com/Khuzaimaalam2000/llm-monitoring-governance-mlops">Code on GitHub →</a></p>
- <h3 class="sub">Results: ship the optimized server, but not before closing five gaps</h3>
- <div class="row reveal" style="--min:180px">
-  <div class="big"><b>−67%</b><span>mean latency, 420 → 137 ms (p &lt; 0.001)</span></div>
-  <div class="big"><b>+366%</b><span>throughput, 2.1 → 9.8 requests/s</span></div>
-  <div class="big"><b style="font-size:clamp(30px,3vw,44px)">2.4% → 0.2%</b><span>error rate (χ² p = 0.005)</span></div>
-  <div class="big"><b>20</b><span>risks logged with mitigations</span></div>
- </div>
- <div class="row reveal" style="--min:300px">
-  <div class="card"><h3>Drift shows up before outages do</h3><p>By window 7, prompt length had drifted 144%, errors rose from 2% to 14% and cache hits fell from 65% to 20%, while the server still looked healthy. Retraining was triggered from window 5.</p></div>
-  <div class="card"><h3>CTO memo: five gaps before production</h3><p>Authentication, rate limiting, content moderation, GDPR erasure and hallucination detection. A/B traffic was simulated; the point is the decision process.</p></div>
+  <a class="card" href="projects/ai.html#migration"><span class="pill">AI · Banking</span><h3>AI core banking migration agent</h3><p>Claude maps legacy bank data, checks its guesses with sandboxed SQL and routes uncertain fields to a reviewer.</p><span class="out">100%</span><small>of 228,310 migrated values correct</small></a>
+  <a class="card" href="projects/cybersecurity.html#research"><span class="pill">Research · AI security</span><h3>Catching AI agents mid-attack</h3><p>Fusing an attacking agent’s own trace with host and network telemetry to flag each attack step as it is issued.</p><span class="out">F1 0.870</span><small>510 trials, grouped cross-validation</small></a>
+  <a class="card" href="projects/cybersecurity.html#intrusion"><span class="pill live">Live dashboard</span><h3>An honest network intrusion detector</h3><p>The usual random split says 99.9%. Tested on attack types it has never seen, the same model catches 40.7%.</p><span class="out">99.9% → 40.7%</span><small>2.56M flows, CICIDS2017</small></a>
  </div>
 </section>
 
-<section id="now">
+<section class="deep" id="now">
  <p class="eyebrow">Now · alongside the degree</p>
  <h2>UIC, leadership and peer review</h2>
  <div class="card reveal">
@@ -253,19 +108,22 @@ ul.papers{margin:6px 0 0;padding-left:20px;font-size:15px}
  </div>
 </section>
 
-<section class="dark" id="skills">
+<section class="abyss" id="skills">
  <p class="eyebrow">Skills, certifications and education</p>
  <h2>Tools I use, and where I learned them</h2>
  <div class="row reveal" style="--min:230px">
-  <div class="card"><h3 style="color:var(--mint)">ML &amp; GenAI</h3><p>Python, scikit-learn, XGBoost, LangGraph, LangChain, FastAPI, MLflow, drift detection (PSI), A/B testing, model governance</p></div>
-  <div class="card"><h3 style="color:var(--mint)">Data &amp; cloud</h3><p>SQL, PySpark, Spark Structured Streaming, Airflow, Snowflake, PostgreSQL, MongoDB, AWS, Azure, GCP Cloud Run, Docker, GitHub Actions, Prometheus, Grafana</p></div>
-  <div class="card"><h3 style="color:var(--mint)">Banking &amp; delivery</h3><p>Temenos T24, Infinity, Model Bank, OpenShift migration, governance &amp; change control, Agile/Scrum, Jira, Confluence, MS Project, Tableau, Power BI</p></div>
-  <div class="card"><h3 style="color:var(--mint)">Security &amp; certifications</h3><p>auditd, tcpdump, OWASP Juice Shop, Project Quarry · AWS Cloud Practitioner · SnowPro Associate: Platform · Zscaler Zero Trust Cyber Associate · Temenos Implementation Methodology</p></div>
+  <div class="card"><h3>ML &amp; GenAI</h3><p>Python, scikit-learn, XGBoost, LangGraph, LangChain, Claude API (tool use, prompt caching), FastAPI, MLflow, drift detection (PSI), A/B testing, model governance</p></div>
+  <div class="card"><h3>Data &amp; cloud</h3><p>SQL, DuckDB, PySpark, Spark Structured Streaming, Airflow, Snowflake, PostgreSQL, MongoDB, AWS, Azure, GCP Cloud Run, Docker, GitHub Actions, Prometheus, Grafana, D3.js</p></div>
+  <div class="card"><h3>Banking &amp; delivery</h3><p>Temenos T24, Infinity, Model Bank, OpenShift migration, governance &amp; change control, Agile/Scrum, Jira, Confluence, MS Project, Tableau, Power BI</p></div>
+  <div class="card"><h3>Security &amp; certifications</h3><p>auditd, tcpdump, OWASP Juice Shop, Project Quarry, dnstwist, Cloudflare Radar, bandit, pip-audit, OWASP LLM Top 10 · AWS Cloud Practitioner · SnowPro Associate: Platform · Zscaler Zero Trust Cyber Associate · Temenos Implementation Methodology</p></div>
  </div>
- <p class="mute" style="font-size:15px">MS Management Information Systems, University of Illinois Chicago, 2025–2027, 3.86 GPA · BS (Hons) Economics, LUMS, 2019–2023</p>
+ <div class="row reveal" style="--min:300px">
+  <div class="card"><small>University of Illinois Chicago · 2025–2027</small><h3>MS Management Information Systems</h3><span class="out">3.89 GPA</span></div>
+  <div class="card"><small>Lahore University of Management Sciences (LUMS) · 2019–2023</small><h3>BS (Hons) Economics</h3></div>
+ </div>
 </section>
 
-<section class="mint" id="contact">
+<section class="hero" id="contact" style="min-height:auto">
  <p class="eyebrow">Contact</p>
  <h1 class="reveal" style="max-width:18ch">Let’s talk about AI that holds up in a regulated business.</h1>
  <div class="btns">
@@ -273,17 +131,9 @@ ul.papers{margin:6px 0 0;padding-left:20px;font-size:15px}
   <a class="btn" href="https://linkedin.com/in/khuzaimaalam">LinkedIn</a>
   <a class="btn" href="https://github.com/Khuzaimaalam2000">GitHub</a>
  </div>
- <p class="mute">Chicago, IL · © 2026 Khuzaima Alam</p>
+ <p class="mute">Chicago, IL</p>
 </section>
-
-<script>
-const f1=[['Fused · Random Forest',0.870],['Agent-only · Random Forest',0.859],['Fused · XGBoost',0.857],['Agent-only · XGBoost',0.852],['Quarry rules · trial-level',0.830],['System-only · Random Forest',0.668]];
-document.querySelector('.bars').innerHTML=f1.map(([l,v],i)=>'<div class="bar'+(i?'':' win')+'"><span>'+l+(i?'':' (best)')+'</span><i><s style="width:'+(v*100)+'%"></s></i><b>'+v.toFixed(3)+'</b></div>').join('');
-const secs=[...document.querySelectorAll('section')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav div a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(s=>io.observe(s));
-const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>rv.observe(el));
-</script>
+<footer><span>© 2026 Khuzaima Alam</span><span><a href="projects/ai.html">AI</a> · <a href="projects/cybersecurity.html">Cybersecurity</a> · <a href="projects/data.html">Data</a> · <a href="projects/cloud.html">Cloud</a></span></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

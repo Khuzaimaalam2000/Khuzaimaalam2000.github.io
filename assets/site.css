@@ -137,3 +137,18 @@ footer a{color:var(--mute)}
   .flow,.flow.four{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);justify-self:center}
   .bar{grid-template-columns:1fr 52px}.bar i{grid-column:1/-1;order:3}
 }
+
+/* project pages: boxes first, one project open at a time */
+.picker-on .hero .toc{display:none}
+.picker-on section.closed{display:none}
+.picker-wrap{padding-top:56px}
+.picker{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.pcard{min-height:250px}
+.pcard .meta{display:flex;flex-wrap:wrap;gap:6px}
+.pcard h3{font-size:22px;line-height:1.25}
+.pcard p{color:var(--mute);font-size:15.5px}
+.pcard .go{margin-top:auto;font-weight:600;color:var(--foam)}
+.backbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:-40px 0 8px}
+.backbar .nextp{color:var(--mute);text-decoration:none;font-size:15px}
+.backbar .nextp:hover{color:var(--foam)}
+section.project{scroll-margin-top:60px}

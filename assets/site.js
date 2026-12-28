@@ -1,5 +1,7 @@
 /* Shared behaviour: mobile menu, active nav link, reveal-on-scroll, simple bar charts. */
 (() => {
+  // content is visible by default; animations only switch on once this script is running
+  document.documentElement.classList.add("js");
   const menu = document.querySelector("nav .menu"), links = document.querySelector("nav .links");
   if (menu) menu.addEventListener("click", () => {
     const open = links.classList.toggle("open");
@@ -28,4 +30,6 @@
     if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); }
   }), { threshold: .12 });
   document.querySelectorAll(".reveal").forEach(el => rv.observe(el));
+  // safety net: never leave content hidden, even if the observer doesn't fire
+  setTimeout(() => document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")), 2500);
 })();

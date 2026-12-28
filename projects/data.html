@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data projects · Khuzaima Alam</title>
-<meta name="description" content="Data projects by Khuzaima Alam: ML evaluation on 2.56M flows, a threat-data pipeline, experiments and drift, and migration reconciliation.">
+<meta name="description" content="Data projects by Khuzaima Alam: community detection on 27M Bluesky interactions, ML evaluation on 2.56M flows, a threat-data pipeline, experiments and drift, and migration reconciliation.">
 <meta name="theme-color" content="#02050B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2302050B'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='%235CC8F5'%3EKA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=2">
 </head>
 <body>
 <nav>
@@ -28,10 +28,29 @@
  <p class="eyebrow">Projects · Data</p>
  <h1 class="reveal" style="max-width:22ch">Data work where the method matters as much as the number</h1>
  <p class="lead reveal">Cleaning messy real-world data, choosing an evaluation that can’t flatter the model, testing whether a difference is real, and keeping a pipeline running on its own. Each project below has a full write-up on its main page.</p>
- <div class="toc"><a href="#ml-evaluation">ML evaluation at scale</a><a href="#pipeline">Scheduled threat-data pipeline</a><a href="#statistics">Experiments and drift</a><a href="#migration-data">Data migration and reconciliation</a></div>
+ <div class="toc"><a href="#bluesky">Bluesky communities</a><a href="#ml-evaluation">ML evaluation at scale</a><a href="#pipeline">Scheduled threat-data pipeline</a><a href="#statistics">Experiments and drift</a><a href="#migration-data">Data migration and reconciliation</a></div>
 </section>
 
-<section class="deep project" id="ml-evaluation">
+<section class="deep project" id="bluesky">
+ <div class="meta"><span class="pill live">Live dashboard</span><span class="pill">27M events · igraph · Leiden · D3.js</span></div>
+ <h2>Finding Bluesky’s communities in 27 million live interactions</h2>
+ <p class="lead">I streamed Bluesky’s public firehose for 24 hours, turned every like, repost and reply into one graph of 650,000 accounts, and let community detection find the groups from behaviour alone. Only community-level results are published: no accounts, handles or posts.</p>
+ <div class="row reveal" style="--min:180px">
+  <div class="big"><b>744</b><span>communities found with Leiden; the largest 20 hold 96.6% of the graph</span></div>
+  <div class="big"><b>0.92</b><span>NMI agreement across 5 runs: the groups are real, not noise</span></div>
+  <div class="big"><b>59%</b><span>of the graph is three English blocs: art, pop culture and US politics</span></div>
+  <div class="big"><b>5–24×</b><span>daily swing of language communities, against under 2× for English ones</span></div>
+ </div>
+ <div class="row reveal" style="--min:230px">
+  <div class="card"><small>Collection</small><h3>A day of the live stream, no gaps</h3><p>A Jetstream collector that hashes account IDs on arrival and resumes from its last position. When the server stalled for an hour, it replayed the missed events.</p></div>
+  <div class="card"><small>Labels</small><h3>Each group against its own language</h3><p>Hashtags and words a community uses far more than Bluesky in the same language, counted in distinct accounts. That surfaced a Catalan community hidden under posts tagged Spanish.</p></div>
+  <div class="card"><small>Honest metrics</small><h3>Growth that time zones can’t fake</h3><p>A first version made Japanese Bluesky look 302% bigger by the end of the day: it had just woken up. Growth now compares the same clock hour on different days.</p></div>
+  <div class="card"><small>Privacy</small><h3>Built into the code</h3><p>Groups under 100 accounts and terms used by fewer than 10 accounts are never shown, explicit terms and slurs are hidden, and a test checks the output for IDs.</p></div>
+ </div>
+ <div class="btns"><a class="btn" href="https://khuzaimaalam2000.github.io/bluesky-communities/">Dashboard</a><a class="btn" href="https://github.com/Khuzaimaalam2000/bluesky-communities">Code</a></div>
+</section>
+
+<section class="abyss project" id="ml-evaluation">
  <div class="meta"><span class="pill live">Live dashboard</span><span class="pill">2.56M rows · pandas · scikit-learn</span></div>
  <h2>Evaluating an intrusion detector on 2.56 million network flows</h2>
  <p class="lead">The raw CICIDS2017 files have spaces in column names, a duplicated column, infinite values, a broken character in the labels and 264,974 exact duplicate rows. After cleaning, the question was how to test honestly.</p>
@@ -44,7 +63,7 @@
  <div class="btns"><a class="btn" href="cybersecurity.html#intrusion">Full write-up</a><a class="btn" href="https://khuzaimaalam2000.github.io/network-intrusion-detector/">Dashboard</a><a class="btn" href="https://github.com/Khuzaimaalam2000/network-intrusion-detector">Code</a></div>
 </section>
 
-<section class="abyss project" id="pipeline">
+<section class="deep project" id="pipeline">
  <div class="meta"><span class="pill live">Runs every 6 hours</span><span class="pill">API · SQLite · D3.js</span></div>
  <h2>A threat-data pipeline that keeps itself up to date</h2>
  <p class="lead">Every six hours, GitHub Actions pulls 12 Cloudflare Radar endpoints, stores snapshots and daily history in SQLite, recomputes ranks, movers and spikes, and republishes the dashboard.</p>
@@ -56,7 +75,7 @@
  <div class="btns"><a class="btn" href="cybersecurity.html#radar">Full write-up</a><a class="btn" href="https://khuzaimaalam2000.github.io/finance-attack-radar/">Dashboard</a><a class="btn" href="https://github.com/Khuzaimaalam2000/finance-attack-radar">Code</a></div>
 </section>
 
-<section class="deep project" id="statistics">
+<section class="abyss project" id="statistics">
  <div class="meta"><span class="pill live">Live dashboard</span><span class="pill">Experiment design · statistics</span></div>
  <h2>An A/B test and drift detection a model-risk team would accept</h2>
  <p class="lead">For my MLOps capstone, the optimized LLM server had to prove it was better, not just look faster on a chart.</p>
@@ -70,7 +89,7 @@
  <div class="btns"><a class="btn" href="ai.html#governance">Full write-up</a><a class="btn" href="https://khuzaimaalam2000.github.io/llm-monitoring-governance-mlops/">Dashboard</a><a class="btn" href="https://github.com/Khuzaimaalam2000/llm-monitoring-governance-mlops">Code</a></div>
 </section>
 
-<section class="abyss project" id="migration-data">
+<section class="deep project" id="migration-data">
  <div class="meta"><span class="pill live">Live demo</span><span class="pill">DuckDB · SQL · reconciliation</span></div>
  <h2>Moving 28,000 bank records between data models, with proof nothing was lost</h2>
  <p class="lead">The data side of my core banking migration agent: profiling a messy legacy system, mapping it to a target model, and reconciling the result the way a bank signs off a migration.</p>
@@ -83,6 +102,6 @@
 </section>
 
 <footer><span>© 2026 Khuzaima Alam · <a href="../index.html">Home</a></span><span>More projects: <a href="ai.html">AI</a> · <a href="cybersecurity.html">Cybersecurity</a> · <a href="cloud.html">Cloud</a></span></footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=2"></script>
 </body>
 </html>
